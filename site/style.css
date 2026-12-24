@@ -81,3 +81,4 @@ body:has(#panel[data-up="1"]) #bar{bottom:calc(50dvh + 8px)}body:has(#panel[data
 @media(max-width:819px) and (max-height:520px){#panel{height:78dvh;left:auto;width:min(400px,60vw)}#bar,#hand{display:none}#quick{right:auto;left:210px;flex-direction:row}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .hint a { color: inherit; text-decoration: underline; }
+#load .about{max-width:340px;margin:22px auto 0;font-size:15px}#load a{color:inherit}.read a{color:var(--acc);display:inline-block;padding:8px 0;text-underline-offset:3px}

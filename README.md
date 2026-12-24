@@ -71,6 +71,7 @@ The amps and pedals are models made for learning. They are not copies of any mak
 | `site/js/music.js` | String tension, tunings, chord shapes and riffs |
 | `site/js/guitar.js`, `gear.js`, `room.js`, `geo.js`, `materials.js`, `scene.js` | The 3D models, surfaces, lighting and camera |
 | `site/audio/` | The recorded strings: a full set, a small set for phones, and their pitch, level and loop points |
+| `site/guide.html` | The lessons as a plain page, for reading and for search engines. `npm run pages` makes it, with `sitemap.xml`, `llms.txt` and `robots.txt`, from the lessons and repairs in the app |
 | `tools/` | Local server, single-file build, screenshots and preparation of the recordings |
 | `test/` | Checks that run offline or in Chrome |
 

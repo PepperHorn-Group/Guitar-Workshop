@@ -5,4 +5,5 @@ const js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'); let h = f
 const pack = { info: JSON.parse(fs.readFileSync('site/audio/strat.json')), data: fs.readFileSync('site/audio/strat-small.mp3').toString('base64') }; // the small set of recordings travels inside the file
 const swap = (a, b) => { if (!h.includes(a)) throw new Error('missing ' + a); h = h.replace(a, () => b); };
 swap('<link rel="stylesheet" href="style.css">', `<style>${css}</style>`); swap('<script type="module" src="js/main.js"></script>', `<script>globalThis.STRAT_AUDIO=${JSON.stringify(pack)}</script><script>${js}</script>`); h = h.replace(/<script type="importmap">.*?<\/script>\n?/s, '');
+h = h.replace(/<link rel="(icon|apple-touch-icon)".*?>\n/g, ''); // those files are not beside the single-file copy
 fs.mkdirSync('dist', { recursive: true }); fs.writeFileSync('dist/strat-workshop.html', h); console.log((h.length / 1024 | 0) + ' KB');
