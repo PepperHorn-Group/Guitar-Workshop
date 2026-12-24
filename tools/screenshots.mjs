@@ -12,6 +12,8 @@ await take(d, 'strings', `__app.setAB('restored');` + tab('strings') + view('who
 await take(d, 'pickups', tab('parts') + view('pickups'));
 await take(d, 'rig', `__app.chain(['wah','drive','dist']);` + tab('rig') + view('pedals'));
 await take(d, 'amp', `__app.startRecipe('twinblues');`);
+if (!only.length || only.includes('hint')) await d.p.evaluate(`(async()=>{const a=__app,w=ms=>new Promise(r=>setTimeout(r,ms));a.play.stop();a.setAB('now');a.audio.start();await w(1500);a.shop.S.fault={ground:1};a.shop.changed('fix');a.setMode('rig');a.chain(['drive','dist']);a.view('twin');a.hints.reset();await w(900);for(let i=0;i<400&&!a.hints.now;i++){a.frame(.05);delete $('#toast').dataset.on;await w(5);}})()`);
+await take(d, 'hint', '0', 10);
 await d.close();
 const m = await boot({ page: 'index.html?lite', vp: { width: 390, height: 844 }, dpr: 2, ctx: { hasTouch: true, isMobile: true } });
 await take(m, 'phone', tab('repair') + view('whole')); await m.close();

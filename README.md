@@ -15,6 +15,7 @@ A worn-out Strat lies on the bench of a bright warehouse loft, and it makes no s
 - **Swap parts.** Try 8 pickup types, and different pots, capacitors, cables and hardware, with a graph of what comes out of the jack.
 - **Build a rig.** Link a tuner, wah, fuzz, overdrive and distortion in any order, then plug into a Twin Reverb or a Katana. All the amp controls work.
 - **Get a good amp sound.** Eight guided sounds explain each setting as you make it, and tell you when something is boomy, harsh or too loud.
+- **Follow your ears.** Floating hints ask leading questions about what you just heard, such as a hum or a note that chokes, and take you to the place that answers them. You can turn them off under **Explore**.
 - **Compare.** Switch between the guitar as it arrived, as it is now, and fully restored. Your own work is kept.
 
 | | |
@@ -23,7 +24,9 @@ A worn-out Strat lies on the bench of a bright warehouse loft, and it makes no s
 | ![Gauges and string tension](docs/strings.jpg) Strings, gauges and tunings | ![Pickups and the response graph](docs/pickups.jpg) Pickups and what they do to the tone |
 | ![Wah, overdrive and distortion linked on the bench](docs/rig.jpg) The pedal chain | ![A guided sound on the Twin Reverb](docs/amp.jpg) Setting up the amp |
 
-<img src="docs/phone.jpg" alt="The workshop on a phone" width="260">
+| | |
+|---|---|
+| ![A hint asks: Hear that hum? Maybe there is a loose ground to investigate](docs/hint.jpg) A hint about something you can hear | <img src="docs/phone.jpg" alt="The workshop on a phone" width="260"> On a phone |
 
 ## Run it
 
@@ -58,6 +61,7 @@ The amps and pedals are models made for learning. They are not copies of any mak
 |---|---|
 | `site/js/main.js` | Start-up, camera, picking, repair steps, multimeter and keyboard |
 | `site/js/panels.js`, `data.js` | The panel screens, and the part descriptions, amp sounds and guides |
+| `site/js/hints.js` | The floating hints, and when each one fits |
 | `site/js/shop.js` | The guitar's state, the 17 repairs, and how they change the sound |
 | `site/js/circuit.js` | The wiring that the meter measures, and the pickup response |
 | `site/js/dsp.js`, `audio.js`, `play.js` | The sound engine, loading the recordings, and playing |
@@ -74,7 +78,7 @@ npm install
 npm test
 ```
 
-They need Chrome and ffmpeg. Set `CHROME` if Chrome is not at `/usr/bin/google-chrome`. `node test/app.mjs jobs` runs one part on its own (`jobs`, `sound` or `panels`), and adding `phone` runs it at phone size. `node tools/screenshots.mjs` retakes the pictures above.
+They need Chrome and ffmpeg. Set `CHROME` if Chrome is not at `/usr/bin/google-chrome`. `node test/app.mjs jobs` runs one part on its own (`jobs`, `sound`, `panels` or `hints`), and adding `phone` runs it at phone size. `node tools/screenshots.mjs` retakes the pictures above.
 
 ## Credits and licences
 
