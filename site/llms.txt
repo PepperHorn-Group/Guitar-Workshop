@@ -1,0 +1,65 @@
+# Strat workshop
+
+> A plain-language Strat guide: 17 common faults, using a multimeter, setup order, string gauges, rock and blues tunings, pedal order and amp settings.
+
+- Free to use in a browser on a computer or phone, with nothing to install
+- 17 guided repairs, a working multimeter, 6 string gauges, 12 tunings and 8 pickup types
+- Pedal chain and two amps, with 8 guided sounds
+- Independent project, not connected with Fender, Boss or any other maker named
+- Code: https://github.com/PepperHorn-Group/Guitar-Workshop (MIT licence)
+
+## Pages
+
+- [Strat workshop](https://guitar.creativeranges.org/): the interactive 3D workshop. It needs JavaScript and WebGL 2.
+- [How to repair, set up and get a good sound from a Strat](https://guitar.creativeranges.org/guide.html): the same lessons as plain text, with questions and answers.
+
+## Topics in the guide
+
+- [How an electric guitar makes its sound](https://guitar.creativeranges.org/guide.html#how)
+- [17 common Strat faults and what causes them](https://guitar.creativeranges.org/guide.html#faults)
+- [How to test a guitar with a multimeter](https://guitar.creativeranges.org/guide.html#meter)
+- [The order to set up a guitar](https://guitar.creativeranges.org/guide.html#setup)
+- [How to choose a string gauge](https://guitar.creativeranges.org/guide.html#strings)
+- [Guitar tunings for rock and blues](https://guitar.creativeranges.org/guide.html#tunings)
+- [What order guitar pedals go in](https://guitar.creativeranges.org/guide.html#pedals)
+- [How to set gain and volume on an amp](https://guitar.creativeranges.org/guide.html#levels)
+- [8 amp sounds, step by step](https://guitar.creativeranges.org/guide.html#sounds)
+
+## Questions and answers
+
+### What is the Strat workshop?
+
+It is a free 3D simulation of a guitar repair bench. You find faults with a multimeter, solder, restring and set up a worn-out Strat through 17 guided repairs, then plug it into pedals and an amp and hear each change. It runs in a web browser on a computer or phone.
+
+### Why does my electric guitar make no sound?
+
+Start at the output jack and work back. Measure resistance across the jack: a healthy Strat reads roughly the resistance of the selected pickup. If the reading is wrong, move back one joint at a time until it changes. The fault is there.
+
+### What resistance should a Strat pickup read?
+
+A typical Strat pickup reads about 5.5 to 7 kΩ. A reading of OL means open line, so the coil or a connection is broken.
+
+### Why does my guitar buzz until I touch the strings?
+
+Your body picks up mains hum, and the ground wire at the bridge ties the strings to ground. If the hum stops when you touch the strings, that wire is working. If touching them makes no difference, check the bridge ground wire.
+
+### What order should I set up a guitar in?
+
+Fit and tune new strings, then set neck relief, tremolo float, string height, pickup height and, last of all, intonation. Each step changes the ones after it.
+
+### How much more tension do heavier guitar strings have?
+
+In standard tuning, a set of 9s pulls with about 85 pounds in total, 10s about 104 and 11s about 118.
+
+### Should wah go before or after distortion?
+
+Before is the usual choice and sounds vocal. After distortion, a wah sounds like a wild filter sweep. Neither is wrong, so try both.
+
+### Is this made by Fender or Boss?
+
+No. This is an independent project, not connected with Fender, Boss or any other maker named. The amps and pedals are models made for learning, not copies of any maker’s circuit or software.
+
+## Related
+
+- [Piano workshop](https://piano.creativeranges.org/): take apart, repair and tune an upright piano
+- [Pipe organ workshop](https://pipeorgan.creativeranges.org/): design an organ from PVC pipe and print the cut sheet

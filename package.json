@@ -8,7 +8,8 @@
   "scripts": {
     "start": "node tools/serve.mjs",
     "build": "node tools/build.mjs",
-    "test": "node test/dsp.mjs && node test/tape.mjs && node test/app.mjs"
+    "pages": "node tools/pages.mjs",
+    "test": "node tools/pages.mjs --check && node test/dsp.mjs && node test/tape.mjs && node test/app.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
