@@ -17,7 +17,7 @@ export function buildPlay(app) {
     if (o.vib && o.dur) for (let k = .3, s = 1; k < o.dur - .1; k += .095, s = -s) send(k, { t: 'bend', c: (o.bend ?? 0) + (s > 0 ? 22 : -6), ms: 45 });
     if (o.dead) send(.045, { t: 'damp' }); else if (o.dur) send(o.dur, { t: 'damp' });
     audio.msg(...ms); at(t, () => show(i, f)); if (o.dur && t != null) at(t + o.dur, () => { if (id === tok[i]) show(i, rest(i)); });
-    app.silent?.();
+    app.heard = { t: performance.now() + (t == null || audio.now == null ? 0 : (t - audio.now) * 1000), i, f, n: (app.heard?.n ?? 0) + 1 }; app.silent?.();
   }
   function strum(shape = me.hold ?? [0, 0, 0, 0, 0, 0], { down = true, v = .68, gap = .02, dur } = {}) {
     audio.start(); const t = audio.now, on = [0, 1, 2, 3, 4, 5].filter(i => shape[i] >= 0); if (!down) on.reverse(); [0, 1, 2, 3, 4, 5].filter(i => shape[i] < 0).forEach(i => audio.msg({ t: 'damp', i }));
