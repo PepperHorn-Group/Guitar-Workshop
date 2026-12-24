@@ -6,6 +6,7 @@ import { buildRoom, BENCH } from './room.js';
 import { buildGuitar, fretX, FRETS } from './guitar.js';
 import { buildGear, newRig, PED, TYPES, POWER } from './gear.js';
 import { buildHints } from './hints.js';
+import { buildTour } from './tour.js';
 import { Audio, loadBank } from './audio.js';
 import { buildShop, JOBS, POINTS, NODE, intonation, setUp } from './shop.js';
 import { buildPlay } from './play.js';
@@ -27,7 +28,7 @@ async function boot(hot) {
   const audio = new Audio(), shop = buildShop(audio), save = hot?.shop ? hot : stored() ?? {}; const rig = shop.rig = Object.assign(newRig(), save.rig ?? {}); rig.off = 0;
   const app = { shop, audio, guitar, gear, room, S, M, lite, rig, mode: 'explore', sel: null, job: null, guide: null, rec: null, vol: .8, src: save.src ?? 1, bank: 'wait', evening: false, spots: new Set(), backOff: 0, viewId: 'room', lv: { spl: 0, hot: 0, bands: [0, 0, 0, 0, 0], g: 0 }, meter: { on: 0, mode: 'ohm', p: [null, null], next: 0 } };
   let shadow = 3, idle = 0, dirty = true, saveT = 0; const poke = app.poke = () => { idle = 0; };
-  const later = f => { clearTimeout(saveT); saveT = setTimeout(f, 700); }, keep = () => later(() => { try { localStorage.setItem(KEY, JSON.stringify({ shop: shop.save(), rig, src: app.src, hints: app.hints?.save() })); } catch {} });
+  const later = f => { clearTimeout(saveT); saveT = setTimeout(f, 700); }, keep = () => later(() => { try { localStorage.setItem(KEY, JSON.stringify({ shop: shop.save(), rig, src: app.src, hints: app.hints?.save(), tour: app.tour?.seen })); } catch {} });
   const play = app.play = buildPlay(app);
   addEventListener('pointerdown', () => audio.wake(), true); addEventListener('keydown', () => audio.wake(), true); document.addEventListener('visibilitychange', () => { if (!document.hidden) audio.wake(); });
 
@@ -221,7 +222,7 @@ async function boot(hot) {
     if (d.pluck) { play.strike(+d.pluck, play.rest(+d.pluck), .7); return; } if (d.twelve) { const i = +d.twelve, t = audio.now; play.strike(i, 0, .5, { at: t ? t + .02 : undefined, pos: .5, dur: .75 }); play.strike(i, 12, .55, { at: t ? t + .85 : undefined, dur: 1 }); return; }
     if (d.ped) { togglePed(d.ped); view('pedals'); return; } if (d.pon) { pedOn(d.pon); return; } if (d.mv) { const [k, n] = d.mv.split(':'), l = [...rig.chain], i = l.indexOf(k); l.splice(i, 1); l.splice(i + +n, 0, k); chain(l, false); audio.work('plug'); view('pedals'); render(); return; }
     if (d.pick) { const s = cur(); s.put(shop.S, d.pick); shop.changed('fix'); render(); if (s.key === 'gauge') return; audio.work('tick'); return; } if (d.guide) { app.guide = { id: d.guide, i: 0 }; body.scrollTop = 0; render(); return; } if (d.go) { go(d.go); return; }
-    ({ strum: () => play.strum(), pickeach: () => { const t = audio.now; [0, 1, 2, 3, 4, 5].forEach(i => { if (!play.hold || play.hold[i] >= 0) play.strike(i, play.rest(i), .6, { at: t ? t + .02 + i * .28 : undefined }); }); }, open: () => { play.setChord(null); render(); }, jobs: () => { app.job = null; stowJob(); view('whole'); body.scrollTop = 0; render(); }, reset: () => { if (!app.sure) { app.sure = 1; render(); body.scrollTop = 1e5; return; } app.sure = 0; play.stop(); shop.reset(); app.hints.reset(); abSync(); render(); toast('Back to how it arrived.'); }, all: () => { JOBS.forEach(j => shop.finish(j.id)); view('whole'); render(); toast('Repaired and set up. Give it a strum.'); setTimeout(() => play.strum(), 900); }, dostep: doStep, dojob: () => { const id = app.job; shop.finish(id); shop.last[id] = 'All steps finished for you.'; enter(); setTimeout(() => play.strum(), 700); }, redo: () => { shop.P[app.job] = 0; delete shop.last[app.job]; shop.changed('fix'); enter(); }, slideok: () => { const s = cur(); finishStep(s.k === 'saddles' ? 'Every string plays in tune up the neck.' : s.tip(shop.getK(s.key))); }, pickok: () => { const s = cur(); audio.work(s.key === 'gauge' ? 'wind' : 'screw'); finishStep(); }, audition: () => audition(),
+    ({ tour: () => app.tour.start(), strum: () => play.strum(), pickeach: () => { const t = audio.now; [0, 1, 2, 3, 4, 5].forEach(i => { if (!play.hold || play.hold[i] >= 0) play.strike(i, play.rest(i), .6, { at: t ? t + .02 + i * .28 : undefined }); }); }, open: () => { play.setChord(null); render(); }, jobs: () => { app.job = null; stowJob(); view('whole'); body.scrollTop = 0; render(); }, reset: () => { if (!app.sure) { app.sure = 1; render(); body.scrollTop = 1e5; return; } app.sure = 0; play.stop(); shop.reset(); app.hints.reset(); abSync(); render(); toast('Back to how it arrived.'); }, all: () => { JOBS.forEach(j => shop.finish(j.id)); view('whole'); render(); toast('Repaired and set up. Give it a strum.'); setTimeout(() => play.strum(), 900); }, dostep: doStep, dojob: () => { const id = app.job; shop.finish(id); shop.last[id] = 'All steps finished for you.'; enter(); setTimeout(() => play.strum(), 700); }, redo: () => { shop.P[app.job] = 0; delete shop.last[app.job]; shop.changed('fix'); enter(); }, slideok: () => { const s = cur(); finishStep(s.k === 'saddles' ? 'Every string plays in tune up the neck.' : s.tip(shop.getK(s.key))); }, pickok: () => { const s = cur(); audio.work(s.key === 'gauge' ? 'wind' : 'screw'); finishStep(); }, audition: () => audition(),
       tuneup: () => { freshStrings(); shop.S.cents = [0, 0, 0, 0, 0, 0]; shop.changed('fix'); render(); play.strum(); }, detune: () => { shop.S.cents = shop.S.cents.map(() => Math.round((Math.random() - .5) * 80)); shop.changed('fix'); render(); play.strum(); }, tap: () => tap(app.sel?.pu ?? 0), meter: () => takeMeter(), check, recheck: check, recx: () => { app.rec = null; app.advice = null; play.stop(); render(); body.scrollTop = 0; }, recagain: () => startRecipe(app.rec.id), useres: () => setAB('restored'), recdo: () => { const s = RECIPES.find(r => r.id === app.rec.id).steps[app.rec.i]; glide(s[0], (s[1] + s[2]) / 2); }, 'rec+': () => { app.rec.i++; recLook(); render(); body.scrollTop = 0; }, guides: () => { app.guide = null; body.scrollTop = 0; render(); }, 'g+': () => { app.guide.i++; render(); body.scrollTop = 0; }, 'g-': () => { app.guide.i--; render(); } })[d.act]?.();
   });
   const stowJob = () => { if (rig.off) { rig.off = 0; sendRig(); gear.dirty(); } if (app.meter.on) stow(); setOpen({ guard: 0, flip: 0, jack: 0, explode: 0 }); app.backOff = 0; marks(); hand(); };
@@ -260,10 +261,12 @@ async function boot(hot) {
 
   app.intonation = intonation; app.hints = buildHints(app, { box: $('#nudge'), go, saved: save.hints, keep, act: { strum: () => { view('whole'); play.strum(); }, sw2: () => { app.triedSw2 = 1; view('controls'); setSwitch(2); }, check: () => { setMode('rig'); check(); } } });
 
+  Object.assign(app, { play, render }); app.tour = buildTour(app, { box: $('#tour'), ring: $('#ring'), setMode, view, sheet, narrow, openJob, keep, saved: save.tour || save.shop });
+
   /* ---------- live numbers ---------- */
   let bt = 0; const tun = { i: -1, c: null };
   function live(dt) {
-    app.hints.update(dt);
+    app.hints.update(dt); app.tour.update();
     const st = audio.st, l = app.lv; if (audio.fresh) { audio.fresh = false; const spl = st.rms > 1e-6 ? 112 + 20 * Math.log10(st.rms / .707) : 0; l.spl = spl > l.spl ? l.spl + (spl - l.spl) * .2 : l.spl + (spl - l.spl) * .06; l.top = Math.max(l.top ?? 0, l.spl); l.hot = Math.max(st.hot, l.hot * .96); l.g = st.g; for (let i = 0; i < 5; i++) l.bands[i] += (st.bands[i] - l.bands[i]) * (st.rms > .002 ? .05 : 0); }
     if ((bt -= dt) > 0) return; bt = .1; if (app.mode === 'rig' && $('#spl')) { $('#spl').textContent = l.spl > 40 ? Math.round(l.spl) + ' dB' : 'Quiet'; $('#splb').style.width = clamp((l.spl - 40) / 80 * 100, 0, 100) + '%'; $('#hot').textContent = pan.hotText(); $('#hotb').style.width = Math.min(100, l.hot / 2 * 100) + '%'; }
     let b = -1, m = .01; st.e.forEach((e, i) => { if (e > m) { m = e; b = i; } }); if (b >= 0) { const want = hz(TUNINGS[shop.V.tuning].m[b] + play.fret[b]), c = 1200 * Math.log2(st.hz[b] / want); tun.i = b; tun.c = c; const T = rig.chain.includes('tuner') && rig.ped.find(p => p.k === 'tuner').on; if (T) gear.tunerShow(noteName(TUNINGS[shop.V.tuning].m[b] + play.fret[b]), c); if (T || app.meter.on) poke(); } else gear.tunerShow('', null);
@@ -273,7 +276,7 @@ async function boot(hot) {
   /* ---------- start ---------- */
   if (save.shop) shop.load(save.shop); gear.arrange(rig); for (const o of Object.values(gear.peds)) { o.x = o.tx; o.z = o.tz; } sendRig(); meterBar(); abSync(); look(); meterShow();
   if (hot?.cam) { S.camera.position.fromArray(hot.cam[0]); S.controls.target.fromArray(hot.cam[1]); }
-  window.claude?.hot?.snapshot?.(() => ({ shop: shop.save(), rig, src: app.src, hints: app.hints.save(), cam: [S.camera.position.toArray(), S.controls.target.toArray()], mode: app.mode }));
+  window.claude?.hot?.snapshot?.(() => ({ shop: shop.save(), rig, src: app.src, hints: app.hints.save(), tour: app.tour.seen, cam: [S.camera.position.toArray(), S.controls.target.toArray()], mode: app.mode }));
   sheet(!narrow()); const h0 = location.hash.slice(1); app.mode = ''; setMode(pan.R[hot?.mode] ? hot.mode : pan.R[h0] ? h0 : 'explore', !!hot?.cam); addEventListener('hashchange', () => { const m = location.hash.slice(1); if (pan.R[m] && m !== app.mode) setMode(m); });
   layout(); if (!hot?.cam && app.mode === 'explore') { view('room', 1); if (!save.shop || !Object.keys(save.shop.P ?? {}).length) app.seen = 0; else app.seen = 1; render(); }
   if (!lite) S.setQuality(true); await prog(100, 'Open for business'); room.cull(S.camera.position);
@@ -287,7 +290,7 @@ async function boot(hot) {
   };
   Object.assign(app, { view, setMode, openJob, doStep, enter, probeAt, startRecipe, chain, advise, rigSet, setAB, cur, render3d: () => S.render(), GUIDES }); window.__app = app; if (app.src) getBank();
   const loop = () => { requestAnimationFrame(loop); if (app.halt) return; const t = performance.now(), dt = Math.min(.06, (t - last) / 1000); last = t; idle += dt; app.frame(dt); if (idle < 1.2 || fr % 12 === 0) S.render(); if (S.hq && idle < 1) { slow = dt > .034 ? slow + dt : Math.max(0, slow - dt * 2); if (slow > 3) { slow = 0; S.setQuality(false); const h = $('[data-sw=hq]'); if (h) h.setAttribute('aria-checked', false); } } };
-  loop(); $('#load').dataset.off = 1; setTimeout(() => $('#load').remove(), 700);
+  loop(); $('#load').dataset.off = 1; setTimeout(() => { $('#load').remove(); if (!hot?.cam && app.mode === 'explore') app.tour.welcome(); }, 700);
 }
 const fail = e => { console.error(e); $('#loadtxt').textContent = 'The 3D workshop could not start here. It needs a browser with WebGL 2, such as a current Chrome, Edge, Safari or Firefox.'; };
 const go = d => boot(d).catch(fail); if (window.claude?.hot?.ready) window.claude.hot.ready(go); else go(window.claude?.hot?.data);
