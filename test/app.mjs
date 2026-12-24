@@ -7,6 +7,16 @@ await p.waitForFunction('window.__app&&!document.getElementById("load")', null, 
 await p.evaluate(() => { const a = __app; a.halt = true; a.S.setQuality(false); window.step = (n = 20, dt = .06) => { for (let i = 0; i < n; i++) a.frame(dt); }; window.$ = s => document.querySelector(s); window.wait = ms => new Promise(r => setTimeout(r, ms)); });
 const ok = (n, c, x = '') => console.log(c ? 'ok  ' : 'FAIL', n, x), ev = f => p.evaluate(f);
 
+if (want('tour')) { // a first visit: the welcome, every stop, and where it ends
+  const at = () => ev(`(()=>{ const c=$('#tour').getBoundingClientRect(), g=$('#ring'), r=g.hidden?null:g.getBoundingClientRect(), o=r?Math.max(0,Math.min(c.right,r.right)-Math.max(c.left,r.left))*Math.max(0,Math.min(c.bottom,r.bottom)-Math.max(c.top,r.top)):0; return { on:__app.tour.on, i:__app.tour.i, h:$('#tour h2').textContent, fits:c.left>=0&&c.top>=0&&c.right<=innerWidth&&c.bottom<=innerHeight, over:Math.round(o), mode:__app.mode, focus:document.activeElement.dataset.tour, tall:$('#tour [data-tour=next]').getBoundingClientRect().height>=40 }; })()`), next = async () => { await p.click('#tour [data-tour=next]'); await p.waitForTimeout(450); await ev('step(2)'); };
+  let s = await at(); ok('a first visit is welcomed', s.on && s.i === 0 && s.fits, JSON.stringify(s)); const n = await ev(`import('./js/tour.js').then(m=>m.STEPS.map(s=>s.mode))`);
+  for (let i = 1; i < n.length; i++) { await next(); s = await at(); ok('tour ' + s.h, s.i === i && s.fits && !s.over && s.tall && s.focus === 'next' && (!n[i] || s.mode === n[i]), JSON.stringify(s)); if (i === 2) { await p.click('#tour [data-tour=do]'); await ev('step(2)'); ok('strum from the tour', await ev('!!__app.heard')); } }
+  await p.click('#tour [data-tour=back]'); s = await at(); ok('back works', s.i === n.length - 2, s.h); await next(); await next(); ok('the tour ends in the first repair', await ev(`!__app.tour.on&&__app.job==='jack'`));
+  await ev(`__app.setMode('explore');$('#body [data-act=tour]').click()`); s = await at(); ok('it can be taken again', s.on && s.i === 1); await p.keyboard.press('Escape'); ok('Escape closes it', !(await ev('__app.tour.on')));
+  await p.waitForTimeout(900); await p.reload(); await p.waitForFunction('window.__app&&!document.getElementById("load")', null, { timeout: 90000 }); ok('no welcome on the next visit', !(await ev('__app.tour.on')));
+  await ev(`(()=>{ const a=__app; a.halt=true; a.S.setQuality(false); window.step=(n=20,dt=.06)=>{for(let i=0;i<n;i++)a.frame(dt);}; window.$=s=>document.querySelector(s); window.wait=ms=>new Promise(r=>setTimeout(r,ms)); a.shop.reset(); })()`);
+}
+await ev(`__app.tour.end()`);
 if (want('jobs')) for (const id of await ev(`Object.keys(__app.shop.J)`)) {
   const r = await ev(`(async()=>{ const a=__app,id='${id}',bad=[]; a.openJob(id); step(40); let g=0;
     while(!a.shop.done(id)&&g++<60){ const s=a.cur(),k=a.shop.step(id); step(30);
@@ -25,7 +35,8 @@ if (want('sound')) {
   const lev = async (js, ms = 1300) => ev(`(async()=>{ ${js}; const a=__app; a.audio.start(); a.lv.top=0; let m=0,h=0; const t=performance.now(); while(performance.now()-t<${ms}){ await wait(40); step(1); m=Math.max(m,a.audio.st.rms); h=Math.max(h,a.audio.st.hot);} return [+m.toFixed(4),+h.toFixed(2),Math.round(a.lv.top)]; })()`);
   await ev(`__app.audio.start()`); await p.waitForFunction('__app.audio.ready', null, { timeout: 8000 }); console.log('engine', await ev('__app.audio.mode'));
   await p.waitForFunction(`['ok','fail'].includes(__app.bank)`, null, { timeout: 60000 }); ok('recordings load', await ev('__app.bank') === 'ok');
-  const a = await lev(`__app.setAB('arrived');__app.play.strum([0,2,2,1,0,0])`); ok('broken guitar is silent through the amp', a[0] < .01, a);
+  await ev(`__app.setAB('arrived');__app.play.damp()`); await p.waitForTimeout(3000); // let the last repair's strum and its reverb die away
+  const a = await lev(`__app.play.strum([0,2,2,1,0,0])`); ok('broken guitar is silent through the amp', a[0] < .01, a);
   const b = await lev(`__app.setAB('restored');__app.play.strum([0,2,2,1,0,0])`); ok('restored guitar sounds', b[0] > .01, b);
   const pk = await ev(`(()=>{const b=new Float32Array(2048);__app.audio.an.getFloatTimeDomainData(b);return Math.max(...b)})()`); ok('audio leaves the page', pk > .002, pk);
   await ev(`(async()=>{ $('#tabs [data-mode=strings]').click(); $('[data-opt="src:0"]').click(); await wait(300); })()`); const c = await lev(`__app.play.strum([0,2,2,1,0,0])`); ok('calculated strings still sound, about as loud', Math.abs(20 * Math.log10(c[0] / b[0])) < 6, c); await ev(`$('[data-opt="src:1"]').click()`); ok('recording credit shows', await ev(`/FreePats/.test($('#strsrc').textContent)`));

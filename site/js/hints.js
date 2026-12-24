@@ -43,7 +43,7 @@ export function buildHints(app, { box, go, act, saved = {}, keep }) {
   me.pick = () => { const x = facts(); return HINTS.find(h => (me.seen[h.id] ?? 0) < 2 && h.on(x)); };
   me.update = dt => { // a hint waits until what it asks about has lasted a moment, and stays out of the way of jobs, recipes and messages
     up += dt; if ((t += dt) < .5) return; const d = t; t = 0; const busy = app.job || app.rec || app.meter.on || app.checking || app.mode === 'guides' || document.querySelector('#toast').dataset.on;
-    if (me.off || app.job || app.rec || app.meter.on || app.mode === 'guides') { hide(); return; } if (me.now) { shown += d; if (shown > 25) hide(); return; } if (busy) { held = 0; return; } if ((wait -= d) > 0) return;
+    if (me.off || app.tour?.on || app.job || app.rec || app.meter.on || app.mode === 'guides') { hide(); return; } if (me.now) { shown += d; if (shown > 25) hide(); return; } if (busy) { held = 0; return; } if ((wait -= d) > 0) return;
     const h = me.pick(); if (h !== last) { last = h; held = 0; } if (!h || (held += d) < 1.5) return; show(h);
   };
   function show(h) { me.now = h; shown = 0; held = 0; me.seen[h.id] = (me.seen[h.id] ?? 0) + 1; keep(); box.querySelector('p').textContent = h.q; box.querySelector('[data-hint=go]').textContent = h.b; box.inert = false; box.dataset.on = 1; }

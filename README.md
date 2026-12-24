@@ -8,6 +8,8 @@ A worn-out Strat lies on the bench of a bright warehouse loft, and it makes no s
 
 ## What you can do
 
+New visitors get a one-minute tour of the workshop. You can take it again from **Explore** or **Guides**.
+
 - **Repair it.** There are 17 guided jobs, from a dead jack and a hidden short to high frets, neck relief and intonation.
 - **Use the multimeter.** Place the red and black probes on real points in the wiring. It measures resistance and capacitance, and beeps on a short.
 - **Pull it apart.** Slide the guitar into its separate parts, turn it over, or open the pickguard to see the wiring.
@@ -61,6 +63,7 @@ The amps and pedals are models made for learning. They are not copies of any mak
 |---|---|
 | `site/js/main.js` | Start-up, camera, picking, repair steps, multimeter and keyboard |
 | `site/js/panels.js`, `data.js` | The panel screens, and the part descriptions, amp sounds and guides |
+| `site/js/tour.js` | The guided tour for new visitors |
 | `site/js/hints.js` | The floating hints, and when each one fits |
 | `site/js/shop.js` | The guitar's state, the 17 repairs, and how they change the sound |
 | `site/js/circuit.js` | The wiring that the meter measures, and the pickup response |
@@ -78,7 +81,7 @@ npm install
 npm test
 ```
 
-They need Chrome and ffmpeg. Set `CHROME` if Chrome is not at `/usr/bin/google-chrome`. `node test/app.mjs jobs` runs one part on its own (`jobs`, `sound`, `panels` or `hints`), and adding `phone` runs it at phone size. `node tools/screenshots.mjs` retakes the pictures above.
+They need Chrome and ffmpeg. Set `CHROME` if Chrome is not at `/usr/bin/google-chrome`. `node test/app.mjs jobs` runs one part on its own (`jobs`, `sound`, `panels`, `hints` or `tour`), and adding `phone` runs it at phone size. `node tools/screenshots.mjs` retakes the pictures above.
 
 ## Credits and licences
 

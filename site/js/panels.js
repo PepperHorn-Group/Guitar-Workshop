@@ -33,11 +33,11 @@ export function buildPanels(app) {
 
   const R = {
     explore() {
-      const o = guitar.open; return `${app.sel ? card() : app.seen ? '' : sec('', `<p class="lead">This Strat has had a hard life. It makes no sound, the strings are rusty and the neck is bowed. Take a look, then fix it.</p><button class="main" data-job="jack">Start the first repair</button><p class="hint">Want to play right away? Press Restored at the top to jump ahead, and Now to come back.</p>`)}
+      const o = guitar.open; return `${app.sel ? card() : app.seen ? '' : sec('', `<p class="lead">This Strat has had a hard life. It makes no sound, the strings are rusty and the neck is bowed. Take a look, then fix it.</p><div class="row"><button class="main" data-job="jack">Start the first repair</button><button data-act="tour">Take the tour</button></div><p class="hint">Want to play right away? Press Restored at the top to jump ahead, and Now to come back.</p>`)}
       ${sec('Take it apart', `${rng('explode', 'Pull the parts apart', o.explode, 0, 1, .01, Math.round(o.explode * 100) + '%')}<div class="sws">${sw('guard', o.guard, 'Pickguard turned over')}${sw('flip', o.flip, 'Guitar face down')}${sw('back', app.backOff, 'Back plate off')}</div>`)}
       ${sec('Go and look', `<div class="views">${VIEWS.map(([id, t]) => `<button data-view="${id}" aria-pressed="${app.viewId === id}">${t}</button>`).join('')}</div>`)}
       ${playSec()}
-      ${sec('Room and sound', `${rng('volume', 'Listening volume', app.vol, 0, 1, .01, Math.round(app.vol * 100) + '%')}<div class="sws">${sw('eve', app.evening, 'Evening light')}${sw('hints', !app.hints?.off, 'Hints while you explore')}${app.lite ? '' : sw('hq', view3.hq, 'Fine shading')}</div><p class="hint">Keyboard: 1 to 6 pluck the strings, A to G hold a chord (with Shift for minor), space strums, R plays the riff, 0 mutes. Drag the knobs, the tremolo arm and the amp controls in the picture.</p>`)}<p class="foot">The strings are recordings of a real guitar by FreePats, or calculated if you choose. The pickups, wiring, pedals and amps are calculated live. This is an independent project, not connected with Fender, Boss or any other maker named.</p>`;
+      ${sec('Room and sound', `${rng('volume', 'Listening volume', app.vol, 0, 1, .01, Math.round(app.vol * 100) + '%')}<div class="sws">${sw('eve', app.evening, 'Evening light')}${sw('hints', !app.hints?.off, 'Hints while you explore')}${app.lite ? '' : sw('hq', view3.hq, 'Fine shading')}</div><p class="hint">Keyboard: 1 to 6 pluck the strings, A to G hold a chord (with Shift for minor), space strums, R plays the riff, 0 mutes. Drag the knobs, the tremolo arm and the amp controls in the picture.</p><button data-act="tour">Take the tour again</button>`)}<p class="foot">The strings are recordings of a real guitar by FreePats, or calculated if you choose. The pickups, wiring, pedals and amps are calculated live. This is an independent project, not connected with Fender, Boss or any other maker named.</p>`;
     },
 
     repair() {
@@ -86,7 +86,7 @@ export function buildPanels(app) {
     },
 
     guides() {
-      const g = app.guide && GUIDES.find(x => x.id === app.guide.id); if (!g) return `${sec('', '<p class="lead">Short lessons. Each one uses the guitar on the bench.</p>')}<ol class="jobs">${GUIDES.map(g => `<li><button data-guide="${g.id}"><b>${g.n}</b><small>${g.s}</small></button></li>`).join('')}</ol>`;
+      const g = app.guide && GUIDES.find(x => x.id === app.guide.id); if (!g) return `${sec('', '<p class="lead">Short lessons. Each one uses the guitar on the bench.</p><button data-act="tour">Take the tour of the workshop</button>')}<ol class="jobs">${GUIDES.map(g => `<li><button data-guide="${g.id}"><b>${g.n}</b><small>${g.s}</small></button></li>`).join('')}</ol>`;
       const i = app.guide.i, [t, x, b, a] = g.p[i]; return `${sec('', `<button data-act="guides" class="link back">All guides</button><p class="count">${g.n}, ${i + 1} of ${g.p.length}</p><h2>${t}</h2><p class="lead">${x}</p>${b ? `<button class="main" data-go="${a}">${b}</button>` : ''}`)}${sec('', `<div class="row"><button data-act="g-" ${i ? '' : 'disabled'}>Back</button>${i < g.p.length - 1 ? '<button data-act="g+">Next</button>' : '<button data-act="guides">Finish</button>'}</div>`)}`;
     },
   };

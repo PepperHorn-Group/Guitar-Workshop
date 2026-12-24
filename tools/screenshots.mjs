@@ -1,7 +1,7 @@
 // Retakes the pictures in docs/. node tools/screenshots.mjs [name ...]
 import { start } from '../test/browser.mjs';
 const only = process.argv.slice(2), boot = async o => { const s = await start(o.page ?? 'index.html', { keep: 1, ...o }); await s.p.waitForFunction('window.__app&&!document.getElementById("load")&&["ok","fail"].includes(__app.bank)', null, { timeout: 120000 });
-  await s.p.evaluate(big => { const a = __app; a.halt = true; a.S.setQuality(big); window.$ = q => document.querySelector(q); window.shoot = (n = 60) => { for (let i = 0; i < n; i++) a.frame(.05); a.S.renderer.shadowMap.needsUpdate = true; a.S.render(); }; }, !o.ctx); return s; };
+  await s.p.evaluate(big => { const a = __app; a.tour.end(); a.halt = true; a.S.setQuality(big); window.$ = q => document.querySelector(q); window.shoot = (n = 60) => { for (let i = 0; i < n; i++) a.frame(.05); a.S.renderer.shadowMap.needsUpdate = true; a.S.render(); }; }, !o.ctx); return s; };
 const take = async (s, name, js, n = 60) => { if (only.length && !only.includes(name)) return; await s.p.evaluate(js); await s.p.waitForTimeout(500); await s.p.evaluate(n => shoot(n), n); await s.p.evaluate("document.querySelectorAll('.toast,#toast').forEach(e=>e.style.visibility='hidden')"); await s.p.screenshot({ path: new URL(`../docs/${name}.jpg`, import.meta.url).pathname, type: 'jpeg', quality: 86 }); console.log(name); };
 const tab = m => `$('#tabs [data-mode=${m}]').click();`, view = v => `__app.view('${v}');`;
 const d = await boot({ vp: { width: 1440, height: 900 } });
