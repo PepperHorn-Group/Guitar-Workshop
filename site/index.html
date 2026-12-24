@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strat workshop</title>
+<meta name="claude:search" content="An interactive 3D guitar technician's workshop in a bright loft. A worn-out Strat lies on the bench: pull it apart, find faults with a multimeter, solder, restring and set it up through 17 guided repairs. Compare string gauges, rock and blues tunings, pickups and parts by ear, link wah, overdrive, distortion and fuzz pedals, then dial in a Twin Reverb or Katana amp with step-by-step help.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="3D view of the guitar workshop. Drag to look round, scroll or pinch to zoom, click a string to play it."></canvas>
+<div id="marks"></div><div id="tip" hidden></div>
+<header><h1>Strat workshop</h1><div id="meter"><b><i></i></b><span id="metertxt"></span></div><div id="cmp" role="group" aria-label="See and hear the guitar as it arrived, as it is now, or fully restored"><button data-ab="arrived" aria-pressed="false">Arrived</button><button data-ab="now" aria-pressed="true">Now</button><button data-ab="restored" aria-pressed="false">Restored</button></div></header>
+<div id="hand" hidden></div>
+<div id="lcd" hidden role="group" aria-label="Multimeter"><div class="scr"><span id="lcdb" hidden>Beep</span><b id="lcdn">OL</b><i id="lcdu"></i></div><p><span class="pr red">Red</span> <span id="lcdr"></span><br><span class="pr blk">Black</span> <span id="lcdk"></span></p><div class="modes"><button data-mm="ohm" aria-label="Resistance">Ω</button><button data-mm="cont">Beep</button><button data-mm="cap" aria-label="Capacitance">nF</button><button data-mm="volt" aria-label="Volts">V</button><button data-x>Put away</button></div></div>
+<nav id="quick" aria-label="Quick views"><button data-view="room">Room</button><button data-view="whole">Guitar</button><button data-view="explode">Apart</button><button data-view="pedals">Pedals</button><button data-view="twin">Amps</button></nav>
+<div id="bar" role="group" aria-label="Play"><button id="strum">Strum</button><button id="go" class="main" aria-pressed="false">Play</button><select id="riff" aria-label="Riff to play"></select></div>
+<div id="toast" role="status"></div>
+<aside id="panel" data-up="1"><button id="grab" aria-label="Show or hide the panel" aria-expanded="true"><i></i></button>
+<div id="tabs" role="tablist"><button role="tab" data-mode="explore" aria-selected="true">Explore</button><button role="tab" data-mode="repair" aria-selected="false">Repair</button><button role="tab" data-mode="strings" aria-selected="false">Strings</button><button role="tab" data-mode="parts" aria-selected="false">Parts</button><button role="tab" data-mode="rig" aria-selected="false">Rig</button><button role="tab" data-mode="guides" aria-selected="false">Guides</button></div>
+<div id="body"></div></aside>
+<div id="load"><div><p class="big">Strat workshop</p><p id="loadtxt">Opening up</p><div id="loadbar"><i></i></div></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
